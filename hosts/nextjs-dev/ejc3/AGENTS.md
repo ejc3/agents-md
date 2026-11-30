@@ -354,21 +354,42 @@ defect in the code. This applies in every repository and language.
   never answers, not real slowness.
 - **Never fix a flake** by raising a sleep or a deadline, or by loosening the assertion. Find the event to await.
 
-## Everything a person can do, an agent can do over MCP (owner, 2026-11-30)
+## Agents over MCP: the same app, by the same rules (owner, 2026-11-28 to 2026-11-30)
 
-The owner, adding gear photos and a receipts inbox to an app with an MCP server: "And obviously the MCP should be able
-to manage all of this." In any app or experience that has an MCP server, a feature is not done until an agent can
-drive it as fully as a person can.
+The owner: "everything human can do, claude, antigravity, codex should be able to do. Make sure the WHOLE app is
+available to it"; "obviously the MCP should be able to manage all of this"; "we should encourage the model to own
+recognition and can provide context it needs"; "Only thing you can't do as an agent is delete the whole house and
+sharing. Otherwise, we have undo." These hold for every app or experience with an MCP server.
 
-- **Same PR.** A feature ships with its MCP side in the pull request that adds it, never as a follow-up.
-- **Reachable by construction.** The feature is an engine event or op, or a site route that a direct client can call,
-  never behaviour that lives only in a host. The MCP host carries out every effect the feature adds (opening a link,
+- **Parity, in the same PR.** A feature is not done until an agent can drive it as fully as a person. It ships with
+  its MCP side in the pull request that adds it: an event or op of the app's core, or a server route a direct client
+  can call, never behaviour that lives only in a host. The MCP host carries out every effect (opening a link,
   storing a file, showing a notice).
-- **Graded cases.** The app's MCP use-case suite gains cases for the feature: the plain path, each refusal, and the
-  apps updating live when an agent makes the change.
-- **No shortcut for agents.** An agent gets the same rules, limits, moderation and permissions as a person. Its
-  changes are stamped as an agent's, are shown as such in the app ("Changed by Claude"), and are undoable like a
-  person's. What an agent may not do without the person's say-so is listed in the app's docs and refused in code.
+- **One surface per app.** The MCP is another host over the app's core: generic tools that view, press, choose and
+  type on the core's own screens, so a new screen is reachable by construction, plus a thin tool only where bytes
+  must be handed over (a file, a photo, an import). A guard fails when a core event has no MCP route. No second,
+  hand-written tool set that drifts from the app.
+- **Same rules, enforced below the MCP.** An agent gets the same rules, limits, moderation and permissions as a
+  person, enforced in the core or on the server, never in the MCP layer alone.
+- **Undo instead of asking.** Every change an agent makes is applied at once, stamped as the agent's, shown in the
+  app ("Changed by Claude") and undoable by the person; a test walks every change an agent can send and checks that
+  its undo restores the state exactly. The person's say-so is needed only for what undo cannot cover:
+  - deleting a whole top-level thing (a house, a home, an account's data);
+  - sharing: inviting someone, or changing or removing anyone's access.
+
+  Paying and minting or revoking credentials stay with the person, as everywhere. The say-so is given on the app's
+  own site, signed in as the person (MCP URL elicitation can open that page); an agent never relays it. Each app's
+  doc names its list, and the code refuses the rest.
+- **The calling model owns recognition.** When an agent reads a photo, a receipt or a file, its own model does the
+  recognition. The server gives it the context it needs (resources such as the catalogue and the current state,
+  prompts for each recognition job, schemas) and checks the typed result with the same rules as a person's input.
+  The server runs a model of its own only where no model is in the loop (an inbound email). Safety checks, such as
+  image moderation, run whoever sent the input.
+- **Typed and live.** Tools declare output schemas and annotations (read-only, destructive, idempotent) that match
+  these rules. What an agent can change is a resource it can subscribe to, so it hears a person's changes as the
+  person's devices hear the agent's.
+- **Graded.** Each app keeps a suite of MCP use cases: the plain path, each refusal, and the apps updating live.
+  Cases are scored against the core's state, never against what the agent says it did.
 
 ## Interactive web pages are built on Astryx (owner, 2026-10-17)
 
