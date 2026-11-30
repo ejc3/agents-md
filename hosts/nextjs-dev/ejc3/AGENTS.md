@@ -354,6 +354,22 @@ defect in the code. This applies in every repository and language.
   never answers, not real slowness.
 - **Never fix a flake** by raising a sleep or a deadline, or by loosening the assertion. Find the event to await.
 
+## Everything a person can do, an agent can do over MCP (owner, 2026-11-30)
+
+The owner, adding gear photos and a receipts inbox to an app with an MCP server: "And obviously the MCP should be able
+to manage all of this." In any app or experience that has an MCP server, a feature is not done until an agent can
+drive it as fully as a person can.
+
+- **Same PR.** A feature ships with its MCP side in the pull request that adds it, never as a follow-up.
+- **Reachable by construction.** The feature is an engine event or op, or a site route that a direct client can call,
+  never behaviour that lives only in a host. The MCP host carries out every effect the feature adds (opening a link,
+  storing a file, showing a notice).
+- **Graded cases.** The app's MCP use-case suite gains cases for the feature: the plain path, each refusal, and the
+  apps updating live when an agent makes the change.
+- **No shortcut for agents.** An agent gets the same rules, limits, moderation and permissions as a person. Its
+  changes are stamped as an agent's, are shown as such in the app ("Changed by Claude"), and are undoable like a
+  person's. What an agent may not do without the person's say-so is listed in the app's docs and refused in code.
+
 ## Interactive web pages are built on Astryx (owner, 2026-10-17)
 
 New interactive web pages (app chrome and navigation, forms, settings, editors, dialogs, lists)
