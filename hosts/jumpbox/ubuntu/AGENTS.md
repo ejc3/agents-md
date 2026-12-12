@@ -594,6 +594,27 @@ The owner: "We need to move to merge queues. Think Covid pooled testing." Mergin
 - **The repository's own queue:** use it where it has one (GitHub's merge queue where the plan allows it, or the repository's own pooled queue). Where it has none, batch by hand: collect the ready PRs, land them back to back with nothing else in between, then bring open stacks up to `main` once, not after each merge.
 - **The queue authenticates as a GitHub App,** never a person's token.
 
+## CI runs only what a change reaches (owner, 2026-12-12)
+
+The owner, after a pull request with no app code waited on a whole iPhone UI suite: "I need a rule that says we
+never do over ci". A suite a change cannot reach proves nothing about it. It still costs runner and Mac time, and
+everything batched with it waits.
+
+- **A change runs only the suites its diff reaches.** Test selection reads a shared file at the finest grain it
+  can: a CI workflow by job, a lane or surface by path. "Any change to this file runs everything" is right only for
+  what every job reads: a workflow's triggers, env and concurrency.
+- **An over-run is a defect.** A run's plan may name a suite whose inputs the diff does not touch. File that the
+  same day, quoting the plan's line. Fix the selector, with a test that fails on the old rule. Waiting it out is not
+  a fix.
+- **Doubt still runs everything.** An unreadable diff or a missing base runs the whole plan. That is the safe
+  default, not an over-run. Make the rule exact; never skip a suite a change might reach.
+- **A new project or surface gets its own CI file and its own lane,** a workflow the main one calls. Never inline
+  its jobs in a shared workflow, so that its changes stay in its lane.
+- **Incident, 2026-12-12:** a pull request edited only its own job in a monorepo's shared CI workflow. The PR's test
+  selector already read the edit as reaching no app. The merge queue's iPhone planner treated any change to that
+  file as reaching the app, so the batch ran the whole iPhone UI suite in three parts. That took about an hour of
+  Mac and runner time, and the landing waited until it finished.
+
 ## PR flow: resolved threads, a reviewed head, no wasted runs (owner, 2026-10-22)
 
 The owner, on a day of wasted CI runs and review rounds: "You can't do useless ci runs like this", "No useless
