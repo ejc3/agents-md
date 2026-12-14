@@ -644,11 +644,12 @@ this section wins: settle the stack as drafts and mark it ready once; never forc
   `DISAGREE:` is encouraged, because it records the decision, but resolving the thread is what counts.
 - **A reviewed head.** A Codex review or a Codex 👍 after the latest push covers the head (while Codex cannot review
   at all, so does the recorded stand-in review of it, under "Reviewer Bots and the Merge Gate"), as does an earlier review
-  when a rebase left the PR's own change identical. Otherwise wait for one: marking a draft ready asks Codex, and where Codex
-  reviews new commits on its own (its summary comment names each run's trigger, "New commits"), so does every push
-  to a ready PR. An `@codex review` on a head it is already reviewing runs the same review twice and sets its summary
-  back to "running", so a reviewed head looks unreviewed: comment it only when no review has started 30 minutes after
-  the push. Or mark the PR trivial with one line in its description, `Codex: skipped — <reason>`. Marking a PR
+  when a rebase left the PR's own change identical. Otherwise ask for one. Codex starts on its own only when a PR
+  opens or a draft is marked ready (its summary comment lists the triggers); a push to an open PR starts nothing, so
+  comment `@codex review` right after the push (in ejc3/aws, 2026-12-11 to 14, every later head was reviewed only
+  after one, starting within seconds). First read its summary comment: if it already shows a review running or done on
+  this head, do not ask again, because a second request runs the same review twice and sets the summary back to
+  "running". Or mark the PR trivial with one line in its description, `Codex: skipped — <reason>`. Marking a PR
   trivial is the agent's call.
 - **Settle while draft, then flip once.** A ready PR runs CI on every push and every flip. While it is a draft: link a
   stack (`gh stack link`), rebase every layer on current `main`, and finish the fix rounds. Then mark it ready once,
