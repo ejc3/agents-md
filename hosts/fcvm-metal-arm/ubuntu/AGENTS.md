@@ -662,6 +662,42 @@ build box (a pbox built it), and twice sent the owner to a dialog its own mistak
 - **Waiting is a route too, done well.** When a step truly is the owner's, watch for it yourself with a watcher or
   `Monitor` (never a hand-written polling loop) and carry on when it happens, rather than asking to be told.
 
+## Try every fetcher before saying a page can't be read (owner, 2026-12-22)
+
+The owner, after an agent met one 403 and handed the question back: "I don't understand what you are doing to not do the
+needful. We have 5 different fetchers", and then "how do we avoid this laziness going forward?" The agent had said it
+"couldn't" check something it had not tried, and gave advice from memory that the maker's own page contradicted.
+
+- **One 403 is one client being turned away, not an answer.** Before you say a public page can't be read, work through
+  the ladder, several at once when someone is waiting:
+  1. a plain request;
+  2. web search, for the page itself and for other copies of the same document or fact;
+  3. Exa: `/contents` for a known address (its saved copy often has a long PDF whole), `/search` with
+     `includeDomains`;
+  4. ScrapingDog: plain, then `dynamic=true`; its Google, Maps and Shopping parsers for hours, phones, prices and stock;
+  5. Browserbase: Fetch, then a real browser session;
+  6. a real Chrome where this box can reach one (the `drive-mac` skill: your own window, closed afterwards).
+
+  The dolphin-labs skills `exa`, `scrapingdog` and `browserbase` say how, and where each key is.
+- **Do what a person would do on the page.** Choose the store, type the zip code, press the button, open the item. An
+  answer that only shows after a click is one click away, not missing.
+- **They differ page by page.** A search page may open where the product page doesn't: a 403 from one fetcher says
+  nothing about the next.
+- **"Couldn't" means tried.** Say "I haven't checked" for what you haven't, and check it in the same turn. When every
+  fetcher fails, name each one and what it answered.
+- **Check yourself before you send.** A draft that says "couldn't", "blocked", "I still don't have" or "call them" is
+  not done: list what you haven't tried, try it, then answer once. No "I should have" in place of doing it.
+- **Finish the question, not the fetch.** The answer is what the person can act on: the part number that fits, its
+  price, who has it, whom to call. Don't stop at the first partial result and wait to be asked again.
+- **Read the source before advising.** What to buy, fit, wire or take comes from the maker's own document, read first.
+  If you advised from memory and the source disagrees, say so at once.
+- **Limits that stay:** nothing behind a login, a paywall or a captcha, no `robots.txt` that disallows it, no
+  personal details in a request, and the fetcher's own spending caps.
+- **Incident, 2026-12-22:** a manufacturer's site and a store's site each answered 403 to a plain request. Exa had the
+  whole manual, ScrapingDog and Exa opened the store's catalogue with the exact part and its fit chart, and a real
+  Chrome gave the local store's stock after three clicks. The owner had to push five times for what one pass would
+  have found.
+
 ## The owner's instruction comes first (owner, 2026-12-12)
 
 The owner asked an agent to publish a pull request and an issue on a public project. The agent held the pull request
