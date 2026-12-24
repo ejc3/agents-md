@@ -1474,22 +1474,32 @@ guides and lessons, cheat sheets, help pages, and user-facing docs. Code comment
 
 ## Cheaper models for everyday work
 
-Claude Code here can run three current models for everyday work. Opus 5.5 is the default. (Fable 5.2,
-`fable`, is available too, used here only as the Codex stand-in reviewer.) Sonnet 5.5 and Haiku 5.5 are faster and
-much cheaper (list price per million tokens, input/output: Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50 for
-prompts up to 100K tokens and $0.50/$2.50 above). Sonnet is a capable model for most scoped engineering at half
-Opus's price, Haiku takes the mechanical parts, and Opus keeps the work listed under it.
+The owner (2026-12-24): "remember that sonnet is an excellent model and is faster so we can split agents work
+depending on complexity," and "Also we are on 5.6 everywhere". So the model is part of every brief, chosen by how hard
+the work is. **Start every agent with its model named**: left to default, it runs on the session's own model, which on
+an Opus session is slower, twice Sonnet's price, and uses up the usage limit the hard work needs.
+
+Claude Code here can run three current models for everyday work. Opus 5.6 is the default. (Fable 5.2, `fable`, is
+available too, used here as the Codex stand-in reviewer and for the Fable reads this file asks for.) List price per
+million tokens, input/output (2026-12-24): Opus 5.6 $4/$20, Sonnet 5.6 $2/$10, Haiku 5.5 $0.10/$0.50 for prompts up to
+100K tokens and $0.50/$2.50 above. Sonnet is the first choice for building anything a test, a recording or a diff can
+check, Haiku takes the mechanical parts, and Opus keeps the work listed under it.
 
 - **Haiku 5.5 (`haiku`)**: mechanical work that is easy to check. Finding and reading files and summarizing them,
   extraction and classification, renames, formatting, lookups, running a command and reporting what it printed, simple
   browser checks. Anthropic: "high-volume, latency-sensitive tasks such as classification, extraction, and routing".
-- **Sonnet 5.5 (`sonnet`)**: a strong model, not a fallback (owner, 2026-11-22: be "stronger that sonnet is a good
-  model"). It does most everyday engineering well: features and fixes with a clear goal, refactors, a bug whose cause
-  is known or can be found by reading and running the code, tests, a first-pass review of a contained diff (not other agents' work, which stays with Opus), docs. Reach for it
-  first for any scoped piece of work, and give it real work, not only the leftovers. Anthropic: "the best combination
-  of speed and intelligence".
-- **Opus 5.5 (stay on it)**: planning and design, debugging where the cause is unknown, security, anything touching
-  shared infrastructure, money or credentials, reviewing other agents' work, and the final check before you say done.
+- **Sonnet 5.6 (`sonnet`)**: an excellent model, not a fallback, and faster than Opus. Features and fixes with a clear
+  goal, refactors, a port held to recordings or golden files, tests, a bug whose cause is known or can be found by
+  reading and running the code, measurements with a written method, scripts, docs, a first-pass review of a contained
+  diff (not other agents' work, which stays with Opus). **If a test, a recording or a diff will show whether it's right,
+  start with Sonnet**, and give it real work, not only the leftovers.
+- **Opus 5.6 (`opus`, stay on it)**: planning and design, debugging where the cause is unknown, security, anything
+  touching shared infrastructure, money or credentials, reviewing other agents' work, and the final check before you say
+  done.
+
+**Split work inside one job too, not only across a list of jobs.** Opus designs and writes the brief (files, what done
+means, how it's checked), Sonnet builds the parts side by side, Opus reads the result. A job too big for one Sonnet
+agent is usually two briefs, not one Opus agent.
 
 How to use them:
 
