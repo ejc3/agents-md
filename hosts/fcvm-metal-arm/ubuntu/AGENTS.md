@@ -2,6 +2,40 @@
 
 This file contains general best practices and patterns to follow across all projects.
 
+## Prove it once, then ship: no "one more case" (owner, 2026-12-25)
+
+The owner: "We keep getting into these doom loop of verifications that cause our programs to take days and waste so
+much tokens / time. We need a durable rule against this", and "One more case, one more case and then it becomes
+ridiculous." **Where another section asks for more checking than this one allows, this one wins.**
+
+- **The proof is fixed before the work starts.** The brief or the pull request says in one line what shows that it
+  works: the tests, one review, one look on the user's path. When that passes, it ships.
+- **The list of cases is closed once work starts.** A new edge case found while testing or reviewing goes on a
+  follow-up list and doesn't hold the change, unless you can say yes to one of these: it has really happened, or it
+  loses or leaks data, lets the wrong person in, costs money, or breaks what users normally do. "It could happen" is
+  not a yes.
+- **Five minutes** from start to verdict for the tests that decide whether a change goes on. Too slow means faster,
+  side by side, or fewer cases; never a second, longer size. (Device and simulator suites that CI requires keep their
+  own measured caps.)
+- **One review round.** Fix what the list above says yes to; the rest goes on the follow-up list. A fix is read again
+  only if it touches one of those, once, its own diff only. Two reviewers only for sign-in, keys, encryption and
+  payments.
+- **No checks of checks:** no planted-fault campaigns, blind rounds, simulators, new proofs or checkers of checkers,
+  unless the owner asks for that one by name. For a step that can't be undone, one rehearsal is enough. Checks and
+  proofs a project already has are kept in step with its code, not grown.
+- **What passed stays passed.** A rebase, a comment or new wording repeats no test and no review of unchanged code,
+  beyond what the merge gate itself runs.
+- **If it can be undone, ship it and watch it:** behind a switch or on a small part first, with the one command that
+  takes it back. Real use finds the rest.
+- **The stop signal:** a change comes back for a second round of checking, or checking has taken longer than building,
+  or the checking code is bigger than what it checks. Then stop: ship it, cut its scope or drop it, and say which in
+  one line. Never a third round.
+- **Whoever hands out work says no.** A helper that asks for one more case or one more round gets a no, and a
+  coordinator doesn't offer one.
+- **Incident, 2026-12:** a merge queue of about 6,000 lines got a simulator, two rounds of hidden faults, a checker of
+  its own and a 70-minute test that played 15,940 stories. Each round found something small and started the next. In
+  all that time it landed nothing in the real repository.
+
 ## Host: fcvm-metal-arm — run heavy work on pbox
 
 **RAM comes first. Heavy memory or CPU work must run on a dedicated parallel box (`pbox`), not on this shared
