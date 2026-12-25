@@ -8,13 +8,17 @@ This file contains general best practices and patterns to follow across all proj
 
 The owner: "We keep getting into these doom loop of verifications that cause our programs to take days and waste so
 much tokens / time. We need a durable rule against this", and "One more case, one more case and then it becomes
-ridiculous." **Where another section asks for more checking than this one allows, this one wins.**
+ridiculous." **Where another section asks for more checking than this one allows, this one wins** — except that it
+never weakens security, credential, leak, or trust-boundary gates (`ejc3/aws`, `ejc3/agents-md`, `/pr-watch`,
+sensitive-infrastructure `/security-review`, content/secret guards, and exact-head sign-off keep their own rules;
+instruction and policy wording changes count as code, not comments).
 
 - **The proof is fixed before the work starts.** The brief or the pull request says in one line what shows that it
   works: the tests, one review, one look on the user's path. When that passes, it ships.
 - **The list of cases is closed once work starts.** A new edge case found while testing or reviewing goes on a
   follow-up list and doesn't hold the change, unless you can say yes to one of these: it has really happened, or it
-  loses or leaks data, lets the wrong person in, costs money, or breaks what users normally do. "It could happen" is
+  could hurt someone, loses or leaks data, lets the wrong person in, costs money, or breaks what users normally do.
+  "It could happen" is
   not a yes.
 - **Five minutes** from start to verdict for the tests that decide whether a change goes on. Too slow means faster,
   side by side, or fewer cases; never a second, longer size. (Device and simulator suites that CI requires keep their
@@ -23,8 +27,10 @@ ridiculous." **Where another section asks for more checking than this one allows
   only if it touches one of those, once, its own diff only. Two reviewers only for sign-in, keys, encryption and
   payments.
 - **Prove the rule instead of playing the cases.** Where what matters is a small set of rules over any order of events
-  (a queue, sync, who may see what), a short Lean model proves it for every order at once and checks in seconds. The
-  code is tied to it by replaying a few recorded runs against the model. That replaces simulators, random histories
+  (a queue, sync, who may see what), a short Lean model proves the rules for every order at once and checks in seconds.
+  Unless the implementation shares or generates that transition logic directly, replaying recorded runs against the
+  model is sampled conformance evidence rather than proof of the code, paired with focused tests of each rule. That
+  replaces simulators, random histories
   and long case lists; it isn't added on top of them. Keep the model small, and don't let it hold a change that can be
   undone. Lean says nothing about the outside world (git, GitHub, a phone): each kind of outside call and its failure
   gets one real test.
