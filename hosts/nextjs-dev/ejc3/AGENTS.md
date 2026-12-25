@@ -2,6 +2,52 @@
 
 Session values stay out of the repository. A value copied from a working session (a shell, an environment variable, a launch command or a transcript) is not useful to the repository and goes stale: profile names, account names, one-off paths, model names, local ports. Don't put one in a file, a comment, a commit message, or a pull request title, description or review comment. Use a variable or a made-up placeholder (`example-profile`, `example-name`). Where something specific has to be named, use its publicly documented identifier. Check the diff, the commit messages and the PR text before every push.
 
+## Prove it once, then ship: no "one more case" (owner, 2026-12-25)
+
+The owner: "We keep getting into these doom loop of verifications that cause our programs to take days and waste so
+much tokens / time. We need a durable rule against this", and "One more case, one more case and then it becomes
+ridiculous." **Where another section asks for more checking than this one allows, this one wins** — except that it
+never weakens security, credential, leak, or trust-boundary gates (`ejc3/aws`, `ejc3/agents-md`, `/pr-watch`,
+sensitive-infrastructure `/security-review`, content/secret guards, and exact-head sign-off keep their own rules;
+instruction and policy wording changes count as code, not comments).
+
+- **The proof is fixed before the work starts.** The brief or the pull request says in one line what shows that it
+  works: the tests, one review, one look on the user's path. When that passes, it ships.
+- **The list of cases is closed once work starts.** A new edge case found while testing or reviewing goes on a
+  follow-up list and doesn't hold the change, unless you can say yes to one of these: it has really happened, or it
+  could hurt someone, loses or leaks data, lets the wrong person in, costs money, or breaks what users normally do.
+  "It could happen" is
+  not a yes.
+- **Five minutes** from start to verdict for the tests that decide whether a change goes on. Too slow means faster,
+  side by side, or fewer cases; never a second, longer size. (Device and simulator suites that CI requires keep their
+  own measured caps.)
+- **One review round.** Fix what the list above says yes to; the rest goes on the follow-up list. A fix is read again
+  only if it touches one of those, once, its own diff only. Two reviewers only for sign-in, keys, encryption and
+  payments.
+- **Prove the rule instead of playing the cases.** Where what matters is a small set of rules over any order of events
+  (a queue, sync, who may see what), a short Lean model proves the rules for every order at once and checks in seconds.
+  Unless the implementation shares or generates that transition logic directly, replaying recorded runs against the
+  model is sampled conformance evidence rather than proof of the code, paired with focused tests of each rule. That
+  replaces simulators, random histories
+  and long case lists; it isn't added on top of them. Keep the model small, and don't let it hold a change that can be
+  undone. Lean says nothing about the outside world (git, GitHub, a phone): each kind of outside call and its failure
+  gets one real test.
+- **No checks of checks:** no planted-fault campaigns, blind rounds, simulators or checkers of checkers, unless the
+  owner asks for that one by name. For a step that can't be undone, one rehearsal is enough. Checks and
+  proofs a project already has are kept in step with its code, not grown.
+- **What passed stays passed.** A rebase, a comment or new wording repeats no test and no review of unchanged code,
+  beyond what the merge gate itself runs.
+- **If it can be undone, ship it and watch it:** behind a switch or on a small part first, with the one command that
+  takes it back. Real use finds the rest.
+- **The stop signal:** a change comes back for a second round of checking, or checking has taken longer than building,
+  or the checking code is bigger than what it checks. Then stop: ship it, cut its scope or drop it, and say which in
+  one line. Never a third round.
+- **Whoever hands out work says no.** A helper that asks for one more case or one more round gets a no, and a
+  coordinator doesn't offer one.
+- **Incident, 2026-12:** a merge queue of about 6,000 lines got a simulator, two rounds of hidden faults, a checker of
+  its own and a 70-minute test that played 15,940 stories. Each round found something small and started the next. In
+  all that time it landed nothing in the real repository.
+
 ## Host: nextjs-dev — run heavy work on pbox; browser suites belong in CI
 
 **RAM comes first. Heavy memory or CPU work must run on a dedicated parallel box (`pbox`), not on this
