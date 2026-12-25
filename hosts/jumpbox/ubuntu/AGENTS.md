@@ -22,8 +22,14 @@ ridiculous." **Where another section asks for more checking than this one allows
 - **One review round.** Fix what the list above says yes to; the rest goes on the follow-up list. A fix is read again
   only if it touches one of those, once, its own diff only. Two reviewers only for sign-in, keys, encryption and
   payments.
-- **No checks of checks:** no planted-fault campaigns, blind rounds, simulators, new proofs or checkers of checkers,
-  unless the owner asks for that one by name. For a step that can't be undone, one rehearsal is enough. Checks and
+- **Prove the rule instead of playing the cases.** Where what matters is a small set of rules over any order of events
+  (a queue, sync, who may see what), a short Lean model proves it for every order at once and checks in seconds. The
+  code is tied to it by replaying a few recorded runs against the model. That replaces simulators, random histories
+  and long case lists; it isn't added on top of them. Keep the model small, and don't let it hold a change that can be
+  undone. Lean says nothing about the outside world (git, GitHub, a phone): each kind of outside call and its failure
+  gets one real test.
+- **No checks of checks:** no planted-fault campaigns, blind rounds, simulators or checkers of checkers, unless the
+  owner asks for that one by name. For a step that can't be undone, one rehearsal is enough. Checks and
   proofs a project already has are kept in step with its code, not grown.
 - **What passed stays passed.** A rebase, a comment or new wording repeats no test and no review of unchanged code,
   beyond what the merge gate itself runs.
