@@ -1518,6 +1518,31 @@ guides and lessons, cheat sheets, help pages, and user-facing docs. Code comment
   and get the others' reviews. Never skip them all.
 - **Agents that write prose** get this step in their brief.
 
+### Prose sent out gets a second read first (owner, 2026-12-25)
+
+The owner, after Gemini Neon's read of a security report found claims wider than what had been tested: "add to agents
+md a standing rule for all prose that is sent out, we should get a codex or neon second read".
+
+- **What it covers:** any prose for someone other than the owner, whoever presses send, drafts the owner will send
+  included: emails and messages, security reports, public posts and announcements, and issues, pull requests and
+  comments on a repository the owner does not own. User-facing guides and docs keep the three readers above.
+- **What it does not cover:** replies to the owner, messages between agents, commit messages, and pull requests, issues
+  and review replies in the owner's own repositories, which have their own review.
+- **One reader, Codex or Gemini Neon,** whichever is free: `codex exec -s read-only "<brief>" < /dev/null`, or
+  `agy --model gemini-4-neon-high --mode plan --print-timeout 850s -p "<brief>"`. A read can take several minutes: run
+  it in the background.
+- **The brief** carries the whole text, who will receive it and why, and what was tested or checked behind its claims
+  and what was not. It tells the reader to use no tools, and to answer APPROVED or CHANGES NEEDED first, then each
+  finding with the quoted text and a replacement. Ask for claims wider than the evidence, contradictions, facts the
+  recipient needs that are missing, unclear wording and tone.
+- **Check a suggested fact before using it.** The reader sees only the brief, so a replacement can state something
+  untrue. Apply the valid findings, then get one more read of the result. Two reads is the limit: settle what is left
+  yourself.
+- **Send the text that finished review.** A later change to a fact or a claim has that change read; a typo does not.
+- **Keep private things out of the brief:** no credentials, and no personal details the text itself does not carry.
+- **If neither reader can run,** tell the owner and hold the text until one can or the owner says to send it.
+- The second read does not replace the owner's go-ahead to send.
+
 ## Cheaper models for everyday work
 
 The owner (2026-12-24): "remember that sonnet is an excellent model and is faster so we can split agents work
