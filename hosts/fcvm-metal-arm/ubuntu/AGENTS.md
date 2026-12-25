@@ -1528,11 +1528,13 @@ md a standing rule for all prose that is sent out, we should get a codex or neon
   comments on a repository the owner does not own. User-facing guides and docs keep the three readers above.
 - **What it does not cover:** replies to the owner, messages between agents, commit messages, and pull requests, issues
   and review replies in the owner's own repositories, which have their own review.
-- **One reader, Codex or Gemini Neon,** whichever is free. Never pass the brief in double-quoted `argv` (backticks and
-  `$(...)` in outbound prose or quoted text execute in the shell, and `argv` exposes embargoed drafts via `/proc`).
-  Pass the brief on stdin via a single-quoted heredoc (`<<'EOF'`) or a `0600` temp file, isolated from the working tree:
+- **One reader, Codex or Gemini Neon,** whichever is free. Never interpolate the brief directly inside double quotes
+  (backticks and `$(...)` in outbound prose or quoted text execute in the shell). Run the reader isolated from the
+  working tree: prefer Codex on stdin via a single-quoted heredoc (`<<'EOF'`)—especially for embargoed security reports
+  or private drafts, since stdin also keeps the brief off `argv`/`/proc`—with
   `codex exec -s read-only --skip-git-repo-check -C /tmp --web-search disabled --no-read-memories --ignore-user-config --ephemeral - <<'EOF'`,
-  or `(cd /tmp && agy --model gemini-4-neon-high --mode plan --sandbox --disable-slash-commands --print-timeout 850s -p < "$brief_file")`.
+  or use Gemini Neon from an absolute `0600` temp file (read literally without shell evaluation) with
+  `(cd /tmp && agy --model gemini-4-neon-high --mode plan --sandbox --disable-slash-commands --print-timeout 850s -p "$(< "$brief_file")")`.
   A read can take several minutes: run it in the background.
 - **The brief** carries the whole text, who will receive it and why, and what was tested or checked behind its claims
   and what was not. It tells the reader to use no tools, and to answer APPROVED or CHANGES NEEDED first, then each
