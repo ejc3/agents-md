@@ -130,16 +130,6 @@ CI and other VMs share the host's CPU and RAM. Check memory pressure and active 
 before increasing parallelism. Signing and TestFlight releases follow the project's existing CI.
 Launching an EC2 `macpbox` requires the owner's explicit approval for its minimum 24-hour lease.
 
-### Leased MacRun CI runners
-
-The two rented bare-metal CI Macs (`macrun-unit-06` and `macrun-unit-17`) are reachable from this
-account as `runner` via `ssh macrun-unit-06` and `ssh macrun-unit-17` (and `ssh macrun-06` /
-`ssh macrun-17` once their direct Cloudflare Access tunnels are provisioned). Use these for
-read-only diagnostics and runner maintenance only; do not interrupt active CI jobs or reboot
-while a `Runner.Worker` / `xcodebuild` job is running, and never install signing identities on
-them (signing stays on the Mac mini). Both units run `com.dolphinlabs.fseventsd-guard` every
-30 minutes to restart `fseventsd` if its memory footprint reaches 512 MiB.
-
 **When every simulator is busy, use run.cloud** (owner, 2026-11-24). If the mini's and the MacBook's build slots
 (`mac-build --status`) are all taken and the job needs an iOS Simulator, start one on run.cloud instead of waiting:
 cloud iOS simulators that take a simulator build (`.app`, `.zip`, `.tar.gz`), with tap, type, screenshot, pasteboard,
@@ -148,6 +138,20 @@ open-URL and accessibility-tree calls, from the `runcloud` CLI or `@run-cloud/sd
 inactivity timeout and a hard timeout (`runcloud ios create --inactivity-timeout 2m --hard-timeout 30m`), delete it
 when done (`runcloud ios delete <id>`), and never touch a session you did not start (`runcloud ios list` shows the
 account's). Build the app on a Mac or with `runcloud xcode build` (simulator, unsigned), never sign or ship from it.
+
+### Leased MacRun CI runners
+
+The two rented bare-metal CI Macs (`macrun-unit-06` and `macrun-unit-17`) are reachable from this
+account as `runner` via the interim aliases `ssh macrun-unit-06` and `ssh macrun-unit-17` (to be
+superseded by Terraform-managed `ssh macrun-06` / `ssh macrun-17` once their direct Cloudflare
+Access tunnels are provisioned). Use them for read-only diagnostics and safe between-job cleanup
+only; durable host, daemon, or runner-config changes go through `ejc3/aws` pull requests. Because
+CI workflows run as `runner`, never copy dev-box keys or credentials onto these hosts, never use
+SSH agent forwarding (`ssh -A`), and never install signing identities (signing stays on the Mac
+mini). Never interrupt an active `Runner.Worker` / `xcodebuild` job, and never reboot these shared
+hosts without the owner's explicit go-ahead, even when idle. Both units run
+`com.dolphinlabs.fseventsd-guard` every 30 minutes to restart `fseventsd` if its memory footprint
+reaches 512 MiB.
 
 ### Real iPhones on the Macs (owner, 2026-11-24)
 
