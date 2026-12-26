@@ -1661,7 +1661,9 @@ The full, current list, with what each is for, is in the public `ejc3/aws` repo:
 ## ejc3/aws and ejc3/agents-md: this box proposes, the jumpbox merges
 
 The owner's rule (2026-10-12), for two repositories only: `ejc3/aws` and `ejc3/agents-md`. Agents on this box may open
-pull requests and issues there, and do nothing else with them. A watch on the main jumpbox (`ejc3/aws`
+pull requests and issues there, push to those pull requests' branches, and comment on or edit the ones they opened (the
+owner, 2026-12-23, on hearing that an agent thought it couldn't comment on its own pull request: "Not commenting?!?!!
+Huh"). They do nothing else there. A watch on the main jumpbox (`ejc3/aws`
 `scripts/pr-watch/SKILL.md`) runs every 30 minutes over their open pull requests and issues authored by `ejc3`: it
 reviews each one, fixes what the review finds, gets the reviewers (Codex, CodeRabbit, Greptile, the review gate) to sign
 off, merges it and applies or distributes it.
