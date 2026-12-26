@@ -154,6 +154,16 @@ CI and other VMs share the host's CPU and RAM. Check memory pressure and active 
 before increasing parallelism. Signing and TestFlight releases follow the project's existing CI.
 Launching an EC2 `macpbox` requires the owner's explicit approval for its minimum 24-hour lease.
 
+### Leased MacRun CI runners
+
+The two rented bare-metal CI Macs (`macrun-unit-06` and `macrun-unit-17`) are reachable from this
+account as `runner` via `ssh macrun-unit-06` and `ssh macrun-unit-17` (and `ssh macrun-06` /
+`ssh macrun-17` once their direct Cloudflare Access tunnels are provisioned). Use these for
+read-only diagnostics and runner maintenance only; do not interrupt active CI jobs or reboot
+while a `Runner.Worker` / `xcodebuild` job is running, and never install signing identities on
+them (signing stays on the Mac mini). Both units run `com.dolphinlabs.fseventsd-guard` every
+30 minutes to restart `fseventsd` if its memory footprint reaches 512 MiB.
+
 **When every simulator is busy, use run.cloud** (owner, 2026-11-24). If the mini's and the MacBook's build slots
 (`mac-build --status`) are all taken and the job needs an iOS Simulator, start one on run.cloud instead of waiting:
 cloud iOS simulators that take a simulator build (`.app`, `.zip`, `.tar.gz`), with tap, type, screenshot, pasteboard,
