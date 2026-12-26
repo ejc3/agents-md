@@ -218,10 +218,11 @@ md a standing rule for all prose that is sent out, we should get a codex or neon
   and review replies in the owner's own repositories, which have their own review.
 - **One reader, Codex or Gemini Neon,** whichever is free. Never interpolate the brief directly inside double quotes
   (backticks and `$(...)` in outbound prose or quoted text execute in the shell). Run the reader isolated from the
-  working tree: prefer Codex on stdin via a single-quoted heredoc (`<<'EOF'`)—especially for embargoed security reports
-  or private drafts, since stdin also keeps the brief off `argv`/`/proc`—with
-  `codex exec -s read-only --skip-git-repo-check -C /tmp --web-search disabled --no-read-memories --ignore-user-config --ephemeral - <<'EOF'`,
-  or use Gemini Neon from an absolute `0600` temp file (read literally without shell evaluation) with
+  working tree: for private drafts or embargoed security reports, **require** Codex on stdin via a single-quoted
+  heredoc (`<<'EOF'`), which keeps the brief off `argv`/`/proc`:
+  `codex exec -s read-only --skip-git-repo-check -C /tmp --web-search disabled --no-read-memories --ignore-user-config --ephemeral - <<'EOF'`.
+  For non-sensitive/public briefs only (since `-p` passes the prompt in `argv`), Gemini Neon may also be used from an
+  absolute `0600` temp file (read literally without shell evaluation):
   `(cd /tmp && agy --model gemini-4-neon-high --mode plan --sandbox --disable-slash-commands --print-timeout 850s -p "$(< "$brief_file")")`.
   A read can take several minutes: run it in the background.
 - **The brief** carries the whole text, who will receive it and why, and what was tested or checked behind its claims
@@ -235,7 +236,7 @@ md a standing rule for all prose that is sent out, we should get a codex or neon
 - **Send the text that finished review.** A later change to a fact or a claim has that change read; a typo does not.
 - **Keep private things out of the brief:** no credentials, private/unreleased model IDs, session or environment values,
   internal hostnames, AWS account IDs, or personal details the text itself does not carry.
-- **If neither reader can run,** tell the owner and hold the text until one can or the owner says to send it.
+- **If no eligible reader can run** (for example, Codex is unavailable for a private/embargoed draft), tell the owner and hold the text until one can or the owner says to send it.
 - The second read does not replace the owner's go-ahead to send.
 
 ## Cheaper models for everyday work
