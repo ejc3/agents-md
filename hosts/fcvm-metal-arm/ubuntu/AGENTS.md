@@ -163,6 +163,20 @@ inactivity timeout and a hard timeout (`runcloud ios create --inactivity-timeout
 when done (`runcloud ios delete <id>`), and never touch a session you did not start (`runcloud ios list` shows the
 account's). Build the app on a Mac or with `runcloud xcode build` (simulator, unsigned), never sign or ship from it.
 
+### Leased MacRun CI runners
+
+The two rented bare-metal CI Macs (`macrun-unit-06` and `macrun-unit-17`) are reachable from this
+account as `runner` via the interim aliases `ssh macrun-unit-06` and `ssh macrun-unit-17` (to be
+superseded by Terraform-managed `ssh macrun-06` / `ssh macrun-17` once their direct Cloudflare
+Access tunnels are provisioned). Use them for read-only diagnostics and safe between-job cleanup
+only; durable host, daemon, or runner-config changes go through `ejc3/aws` pull requests. Because
+CI workflows run as `runner`, never copy dev-box keys or credentials onto these hosts, never use
+SSH agent forwarding (`ssh -A`), and never install signing identities (signing stays on the Mac
+mini). Never interrupt an active `Runner.Worker` / `xcodebuild` job, and never reboot these shared
+hosts without the owner's explicit go-ahead, even when idle. Both units run
+`com.dolphinlabs.fseventsd-guard` every 30 minutes to restart `fseventsd` if its memory footprint
+reaches 512 MiB.
+
 ### Real iPhones on the Macs (owner, 2026-11-24)
 
 Both Macs have iPhones on USB, in Developer Mode, signed in to the owner's account, with TestFlight:
