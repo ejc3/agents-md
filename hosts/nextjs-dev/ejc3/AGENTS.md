@@ -203,9 +203,11 @@ guides and lessons, cheat sheets, help pages, and user-facing docs. Code comment
 
 - **Three readers, read-only, in parallel**, run from inside the repository:
   - Codex: `codex exec -s read-only "<brief>"`.
-  - Gemini through the Antigravity CLI: `agy -p "<brief>" --mode plan --print-timeout 1700s`. In print mode `agy`
-    cannot ask for tool permissions, so it cannot open files: put the text in the prompt itself, split into parts of
-    under about 100 KB.
+  - Gemini through the Antigravity CLI: `agy -p "<brief>" --mode plan --sandbox --print-timeout 1700s`, run from
+    the repository, with `--add-dir <path>` for any other checkout it should read. In print mode it reads files
+    there by itself and, in plan mode, writes none (checked 2026-12-27: it read a file's token and refused to create
+    a file), so point it at the files rather than pasting them. Don't add `--disable-slash-commands` here: it turns
+    plan mode off (`agy` warns "--mode plan has no effect while slash command expansion is disabled").
   - Fable: a Claude Code subagent on Fable (the Agent tool with `model: "fable"`), told to read the text and edit
     nothing. It is the one exception to "delegate down, never up", as for the Codex stand-in review.
 - **The brief:** accuracy against the stated sources; safety (mains, voltage, ladders, weather, anything that can hurt
@@ -237,7 +239,10 @@ md a standing rule for all prose that is sent out, we should get a codex or neon
   `codex exec -s read-only --skip-git-repo-check -C /tmp --web-search disabled --no-read-memories --ignore-user-config --ephemeral - <<'EOF'`.
   For non-sensitive/public briefs only (since `-p` passes the prompt in `argv`), Gemini Neon may also be used from an
   absolute `0600` temp file (read literally without shell evaluation):
-  `(cd /tmp && agy --model gemini-4-neon-high --mode plan --sandbox --disable-slash-commands --print-timeout 850s -p "$(< "$brief_file")")`.
+  `(d=$(mktemp -d /tmp/agy-review.XXXXXX) || exit; trap 'cd /; rm -rf -- "$d"' EXIT; cd -- "$d" && agy --model gemini-4-neon-high --sandbox --disable-slash-commands --print-timeout 850s -p "$(< "$brief_file")")`.
+  `--disable-slash-commands` keeps a quoted line that starts with `/` from expanding and turns plan mode off; `--sandbox`
+  keeps writes inside the ephemeral directory (removed on exit), but under `always-proceed` it does not block MCP tools or
+  non-workspace reads, so prefer `codex exec` when the brief quotes untrusted third-party text.
   A read can take several minutes: run it in the background.
 - **The brief** carries the whole text, who will receive it and why, and what was tested or checked behind its claims
   and what was not. It tells the reader to use no tools, and to answer APPROVED or CHANGES NEEDED first, then each
