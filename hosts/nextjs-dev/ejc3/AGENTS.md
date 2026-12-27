@@ -239,7 +239,7 @@ md a standing rule for all prose that is sent out, we should get a codex or neon
   `codex exec -s read-only --skip-git-repo-check -C /tmp --web-search disabled --no-read-memories --ignore-user-config --ephemeral - <<'EOF'`.
   For non-sensitive/public briefs only (since `-p` passes the prompt in `argv`), Gemini Neon may also be used from an
   absolute `0600` temp file (read literally without shell evaluation):
-  `(d=$(mktemp -d) || exit; trap 'cd /; rm -rf -- "$d"' EXIT; cd -- "$d" && agy --model gemini-4-neon-high --sandbox --disable-slash-commands --print-timeout 850s -p "$(< "$brief_file")")`.
+  `(d=$(mktemp -d /tmp/agy-review.XXXXXX) || exit; trap 'cd /; rm -rf -- "$d"' EXIT; cd -- "$d" && agy --model gemini-4-neon-high --sandbox --disable-slash-commands --print-timeout 850s -p "$(< "$brief_file")")`.
   `--disable-slash-commands` keeps a quoted line that starts with `/` from expanding and turns plan mode off; `--sandbox`
   keeps writes inside the ephemeral directory (removed on exit), but under `always-proceed` it does not block MCP tools or
   non-workspace reads, so prefer `codex exec` when the brief quotes untrusted third-party text.
