@@ -302,6 +302,13 @@ How to use them:
 - If a subagent gets it wrong once, do that piece in the main session instead; do not retry the same model.
 - Never hand a cheaper model an action that cannot be undone: a deploy, a delete, a push to main, a credential.
 
+**Check what a session spends every hour while helpers run** (owner, 2026-12-25: "Every hour we should check on spend /
+model use and optimize"; 2026-12-28: "please push the script you used ... as a skill"). The `token-spend` skill
+([ejc3/claude-skills](https://github.com/ejc3/claude-skills/tree/main/token-spend)) has the script, the limits and what
+to do over them: `python3 ~/.claude/skills/token-spend/scripts/token_spend.py --hours 1`. Hand over a helper whose
+memory passes 300,000 to 400,000 tokens. On 2026-12-24 one session cost $966 at list price in its dearest hour, and
+41 % of that day went into loading memories that had expired while helpers waited.
+
 ## Drafts behind Cloudflare Access always ship (owner, 2026-10-12)
 
 A draft deployed behind a Cloudflare Access gate is ALWAYS okay to push, without asking: staging
