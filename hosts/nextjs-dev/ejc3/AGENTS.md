@@ -423,8 +423,12 @@ needful. We have 5 different fetchers", and then "how do we avoid this laziness 
   price, who has it, whom to call. Don't stop at the first partial result and wait to be asked again.
 - **Read the source before advising.** What to buy, fit, wire or take comes from the maker's own document, read first.
   If you advised from memory and the source disagrees, say so at once.
-- **Limits that stay:** nothing behind a login, a paywall or a captcha, no `robots.txt` that disallows it, no
-  personal details in a request, and the fetcher's own spending caps.
+- **If a fetcher returns a public page, use it. The one limit is a paywall** (owner, 2026-12-28, of ticket sellers an
+  agent was leaving out: "No skipping any seller. Sheesh! Paywalls only. How many times do I have to say the same
+  thing."). A site's `robots.txt` or terms are no reason to leave it out, to ask first or to warn. A source the owner
+  has ruled out by name stays out.
+- **What stays:** no signing in and no account of ours, no purchase, no personal details in a request, and the
+  fetcher's own spending caps.
 - **Incident, 2026-12-22:** a manufacturer's site and a store's site each answered 403 to a plain request. Exa had the
   whole manual, ScrapingDog and Exa opened the store's catalogue with the exact part and its fit chart, and a real
   Chrome gave the local store's stock after three clicks. The owner had to push five times for what one pass would
