@@ -32,6 +32,22 @@ instruction and policy wording changes count as code, not comments).
   and long case lists; it isn't added on top of them. Keep the model small, and don't let it hold a change that can be
   undone. Lean says nothing about the outside world (git, GitHub, a phone): each kind of outside call and its failure
   gets one real test.
+- **A Lean model gets an adversarial review, so nothing is left on the table** (owner, 2027-01-01: "make sure lean
+  would catch these glitches", "adversely review the lean in the same manner"). A proof that passes says nothing about a
+  step the model leaves out. This is asked for by name, so the two rules around it don't cut it.
+  - **Every rule has a run that breaks without it.** The model has a switch for each rule the design rests on, and a
+    theorem for each switch: off, and a reachable state is bad. The build fails when a rule has no such theorem. Each
+    fault a reviewer, a test or production finds becomes one: model it and watch it break before fixing the design.
+  - **Independent reviewers attack the model, not only the design:** Codex, Gemini and Fable, in parallel, read-only,
+    each given the Lean files and the code they describe. They look for guards that can never hold, theorems weaker than
+    their comments, real behaviour no step can do (a crash between two calls, a lost answer, a repeated or late message,
+    a frozen process, a retry), one step that is really several, assumptions hidden in the types, and what the code
+    must do that no test would notice. A model fault shown as a small Lean proof counts for more than one argued.
+  - **When:** once the model and its proofs build and before the code is written, where the model decides the design.
+    One round, then one read of the repairs. Say in the model's README what it leaves out and assumes.
+  - **Incident, 2027-01-01:** a proved model of moving a VM between hosts had one proxy that never failed and no
+    "the VM has ended" message. Reviewers of the design found that a late one of those cut off a VM that had moved,
+    and that a snapshot was published before its VM was dead. The proofs had passed all along.
 - **No checks of checks:** no planted-fault campaigns, blind rounds, simulators or checkers of checkers, unless the
   owner asks for that one by name. For a step that can't be undone, one rehearsal is enough. Checks and
   proofs a project already has are kept in step with its code, not grown.
