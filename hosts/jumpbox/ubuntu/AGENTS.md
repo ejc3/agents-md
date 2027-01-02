@@ -36,9 +36,10 @@ instruction and policy wording changes count as code, not comments).
   gets one real test.
 - **A Lean model gets an adversarial review, so nothing is left on the table** (owner, 2027-01-01: "make sure lean
   would catch these glitches", "adversely review the lean in the same manner"). A proof that passes says nothing about a
-  step the model leaves out. This is asked for by name, so the two rules around it don't cut it.
+  step the model leaves out. This is asked for by name, so "One review round" and "No checks of checks" don't cut it.
   - **Every rule has a run that breaks without it.** The model has a switch for each rule the design rests on, and a
-    theorem for each switch: off, and a reachable state is bad. The build fails when a rule has no such theorem. Each
+    theorem for each switch: off, and either a reachable state is bad (safety) or a run can remain stuck and never
+    finish (liveness). The build fails when a rule has no such theorem. Each
     fault a reviewer, a test or production finds becomes one: model it and watch it break before fixing the design.
   - **Independent reviewers attack the model, not only the design:** Codex, Gemini and Fable, in parallel, read-only,
     each given the Lean files and the code they describe. They look for guards that can never hold, theorems weaker than
