@@ -594,7 +594,8 @@ sharing. Otherwise, we have undo." These hold for every app or experience with a
   and a redo are the same kind of change through the same function. Who did it is a stamp that the limits and the page
   read; it never chooses another road. An agent signs in through the same accounts as the app. Tests use the real door
   too, the real sign-in included. Then a test holds the structure: it fails when a second way in or a second writer is
-  added, and an undo is proved by what a person sees, not by the record alone.
+  added, and an undo is proved by the downstream result (what the device, hub or shared copy holds and what a person
+  sees), not by the record or UI alone.
   - Incident, 2027-01-02: an agent changed a light schedule and the person undid it. The app showed the old schedule
     and the lights kept the new one: it was kept twice, and the undo wrote one copy. The test that undoes every change
     an agent can make compared only that copy.
