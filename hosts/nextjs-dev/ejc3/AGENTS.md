@@ -110,8 +110,9 @@ USER_BUCKET="s3://ejc3-user-storage-ejc3-$(aws sts get-caller-identity --query A
 ```
 
 Keep active git repos, code, and worktrees on local EBS. Offload large media, renders, screenshots,
-datasets, and finished archives to `$USER_BUCKET`, verify the upload (`aws s3 ls`), and delete the
-local copy so the shared 2.9 TB EBS does not fill up.
+datasets, and finished archives to `$USER_BUCKET`, confirm the upload exited 0 and verify the exact
+object key (`aws s3api head-object` `ContentLength` matching local size, and checksum if overwriting
+an existing key), and delete the local copy so the shared 2.9 TB EBS does not fill up.
 
 Lifecycle rules on `$USER_BUCKET`:
 - **`scratch/`**: auto-deleted after **14 days** (S3 Standard — use for temporary renders, captures,
@@ -119,8 +120,8 @@ Lifecycle rules on `$USER_BUCKET`:
 - **All other prefixes** (e.g. `videos/`, `renders/`, `archives/`): S3 Standard -> **Standard-IA**
   at **30 days** (`$14.40/TB-mo`, ~6.7× cheaper than EBS) -> **Glacier Instant Retrieval** at **90
   days** (`$5/TB-mo`, ~19× cheaper than EBS, instant reads) for files > 128 KiB. Pass
-  `--storage-class GLACIER_IR` at upload for immediate `$5/TB-mo` archiving of finished files kept
-  90+ days (or `--storage-class ONEZONE_IA` for `$11.50/TB-mo`, 30-day min, single-AZ).
+  `--storage-class GLACIER_IR` at upload for immediate `$5/TB-mo` multi-AZ archiving of finished
+  files kept 90+ days.
 - **Incomplete multipart uploads**: aborted automatically after **7 days**.
 
 ## Mac and iOS work on the physical Mac mini
