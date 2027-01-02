@@ -761,6 +761,10 @@ On 2026-11-26 one session's `gh` watchers drained the owner's account's REST lim
   - count every call a script makes per check (a stack-merge check can make dozens).
 - **Check the budget before starting several watchers:** `gh api rate_limit`. Keep about a fifth in reserve. At zero, stop your watchers until the reset rather than retrying.
 - **Automation never uses a person's token.** A Lambda, cron job or workflow that calls GitHub uses a GitHub App installation token, which has its own limit and doesn't expire with a person's token.
+  The one exception (owner, 2027-01-02: "It can run that part as me"): in `dolphin-labs-hq/dolphin-labs`, one function asks
+  Codex for a review as the owner, for a collaborator whom Codex does not answer. It acts through a GitHub App he
+  authorized for that repository alone, and posts one fixed text, `@codex review (<head>)`: never a merge, an approval, a
+  label or anything else. It is no precedent: another use needs his own words.
 
 ## Merge through a pooled queue, not one PR at a time (owner, 2026-11-26)
 
