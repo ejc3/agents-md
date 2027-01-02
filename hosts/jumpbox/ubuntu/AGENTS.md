@@ -41,6 +41,14 @@ instruction and policy wording changes count as code, not comments).
     theorem for each switch: off, and either a reachable state is bad (safety) or a run can remain stuck and never
     finish (liveness). The build fails when a rule has no such theorem. Each
     fault a reviewer, a test or production finds becomes one: model it and watch it break before fixing the design.
+  - **Every outside call in the model can work, fail, or be cut off halfway** (a rename, a file write, a kill, a save).
+    The model checks who owns a thing, when it may be deleted, and what a crash at any step leaves. It does not check
+    speed, screens or how another vendor's software behaves.
+  - **The code is tied to the model** by the cheapest thing that fails when they part: a table that the model writes and
+    the code's tests read, or a test of the order of the calls in the source.
+  - **Each assumption is tried once on the real system,** and the README says how. What was never tried is listed there.
+  - **Look before you model.** Where the kernel or one atomic call already decides who owns a thing, write that down and
+    go on. Of nine such parts of fcvm read on 2027-01-02, six needed no model.
   - **Independent reviewers attack the model, not only the design:** Codex, Gemini and Fable, in parallel, read-only,
     each given the Lean files and the code they describe. They look for guards that can never hold, theorems weaker than
     their comments, real behaviour no step can do (a crash between two calls, a lost answer, a repeated or late message,
