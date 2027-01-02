@@ -643,6 +643,13 @@ command line, into a file in a repo or a commit; never print one.
   | curl -H @- https://api.meshy.ai/openapi/...`), never as an argument. Every task is asynchronous and spends credits
   from one shared balance (`GET /v1/balance`); download accepted outputs at once, since their URLs expire within days.
   The creative-assets skill below has the endpoints, prices and options.
+- **Jev AI** (decision models `jev-1.13`, `jev-1.14`, `jev-latest`, `lingdt-decision-fast-1.0` at
+  `https://jev-ai.org/api/v1/systemone`, and OpenAI-compatible router `jev-router` at
+  `/api/v1/chat/completions` and `/api/v1/responses`): raw string secret `jev/api-key` in
+  `us-west-1`, as `JEV_API_KEY`, same development-role read boundary as ElevenLabs. Send it to
+  curl on stdin (`printf 'Authorization: Bearer %s\n' "$JEV_API_KEY" | curl -H @- https://jev-ai.org/api/v1/models`),
+  never as an argument. (Production Dolphin workloads use a separate `jev-prod` key in the Dolphin
+  AWS account, not this dev key.)
 - **Offline creative assets:** when installed, use `~/.claude/skills/creative-assets/SKILL.md`
   (Codex mirror: `~/.agents/skills/creative-assets/SKILL.md`). A self-contained copy,
   provider pricing, capabilities, licenses and batch guidance are also maintained in
