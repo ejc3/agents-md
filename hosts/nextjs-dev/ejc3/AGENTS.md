@@ -99,6 +99,30 @@ and disrupts other accounts' dev servers and sessions. Swap and throttling are n
     finished results, the queues' positions and hours of builds, and left an on-demand box idle for 100 minutes.
   Leave other jobs' slots alone. Work volumes at fallback sites are disposable.
 
+## Personal S3 bucket for large files, media, and archives
+
+This account has its own private S3 bucket in `us-west-1` (same region as `nextjs-dev`: `$0`
+transfer, isolated by bucket policy so only this container, `fcvm-metal-arm`, and administration
+can access it):
+
+```bash
+USER_BUCKET="s3://ejc3-user-storage-ejc3-$(aws sts get-caller-identity --query Account --output text)"
+```
+
+Keep active git repos, code, and worktrees on local EBS. Offload large media, renders, screenshots,
+datasets, and finished archives to `$USER_BUCKET`, verify the upload (`aws s3 ls`), and delete the
+local copy so the shared 2.9 TB EBS does not fill up.
+
+Lifecycle rules on `$USER_BUCKET`:
+- **`scratch/`**: auto-deleted after **14 days** (S3 Standard — use for temporary renders, captures,
+  and benchmark outputs).
+- **All other prefixes** (e.g. `videos/`, `renders/`, `archives/`): S3 Standard -> **One Zone-IA**
+  at **30 days** (`$11.50/TB-mo`, ~8× cheaper than EBS) -> **Glacier Instant Retrieval** at **90
+  days** (`$5/TB-mo`, ~19× cheaper than EBS, instant reads) for files > 128 KiB. Pass
+  `--storage-class GLACIER_IR` at upload for immediate `$5/TB-mo` archiving of finished files kept
+  90+ days.
+- **Incomplete multipart uploads**: aborted automatically after **7 days**.
+
 ## Mac and iOS work on the physical Mac mini
 
 Use the already-running Mac mini by default for macOS command-line builds, scripts and tests
