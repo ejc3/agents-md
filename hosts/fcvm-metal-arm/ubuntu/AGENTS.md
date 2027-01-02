@@ -108,6 +108,30 @@ other sessions. Swap and throttling do not provide the physical memory a job nee
     finished results, the queues' positions and hours of builds, and left an on-demand box idle for 100 minutes.
 - Records keep the instance type, never the box's host name, IP or boot id.
 
+## Personal S3 bucket for large files, media, and archives
+
+The owner account has a private S3 bucket in `us-west-1` (`$0` transfer within `us-west-1`,
+isolated by bucket policy so only `fcvm-metal-arm`, `nextjs-dev`'s owner container, and
+administration can access it):
+
+```bash
+USER_BUCKET="s3://ejc3-user-storage-ejc3-$(aws sts get-caller-identity --query Account --output text)"
+```
+
+Offload large media, renders, screenshots, datasets, and finished archives to `$USER_BUCKET`,
+confirm the upload exited 0 and verify the exact object key (`aws s3api head-object` `ContentLength`
+matching local size, and checksum if overwriting an existing key), and remove local copies instead
+of filling EBS/NVMe disks.
+
+Lifecycle rules on `$USER_BUCKET`:
+- **`scratch/`**: auto-deleted after **14 days** (S3 Standard — use for temporary renders, captures,
+  and benchmark outputs).
+- **All other prefixes** (e.g. `videos/`, `renders/`, `archives/`): S3 Standard -> **Standard-IA**
+  at **30 days** (`$14.40/TB-mo`) -> **Glacier Instant Retrieval** at **90 days** (`$5/TB-mo`,
+  instant reads) for files > 128 KiB. Pass `--storage-class GLACIER_IR` at upload for immediate
+  `$5/TB-mo` multi-AZ archiving of finished files kept 90+ days.
+- **Incomplete multipart uploads**: aborted automatically after **7 days**.
+
 ## Choosing a model for engineering and creative work
 
 Run `agy models` in the signed-in account to see its current choices. Pass an exact ID with `agy --model ID` in the repository where the work belongs.
